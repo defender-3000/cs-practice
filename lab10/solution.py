@@ -39,3 +39,4 @@ def matrix_multiply(
     a = np.asarray(left, dtype=float)
     b = np.asarray(right, dtype=float)
     return (a @ b).tolist()
+
