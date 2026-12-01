@@ -50,3 +50,7 @@ def solve_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
     x = np.linalg.solve(a, b)
     return np.round(x, 6).tolist()
 
+def tensor_channel_mean(tensor: list) -> list:
+    arr = np.asarray(tensor, dtype=float)
+    return arr.mean(axis=-1).tolist()
+
