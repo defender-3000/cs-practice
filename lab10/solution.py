@@ -40,3 +40,13 @@ def matrix_multiply(
     b = np.asarray(right, dtype=float)
     return (a @ b).tolist()
 
+def transpose_matrix(matrix: list[list[float]]) -> list[list[float]]:
+    arr = np.asarray(matrix, dtype=float)
+    return arr.T.tolist()
+
+def solve_system(matrix: list[list[float]], vector: list[float]) -> list[float]:
+    a = np.asarray(matrix, dtype=float)
+    b = np.asarray(vector, dtype=float)
+    x = np.linalg.solve(a, b)
+    return np.round(x, 6).tolist()
+
