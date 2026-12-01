@@ -33,3 +33,9 @@ def matrix_vector_product(
     v = np.asarray(vector, dtype=float)
     return (m @ v).tolist()
 
+def matrix_multiply(
+    left: list[list[float]], right: list[list[float]]
+) -> list[list[float]]:
+    a = np.asarray(left, dtype=float)
+    b = np.asarray(right, dtype=float)
+    return (a @ b).tolist()
