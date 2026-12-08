@@ -36,3 +36,21 @@ fig.tight_layout()
 fig.savefig(charts / "02_courses.png", dpi=150)
 plt.close(fig)
 
+#3
+travel_minutes = np.array([
+    8, 10, 12, 12, 14, 15, 15, 16, 17, 18,
+    18, 19, 20, 20, 21, 22, 23, 24, 25, 26,
+    28, 30, 32, 35, 37, 40, 42, 45, 48, 52,
+])
+
+fig, ax = plt.subplots()
+ax.hist(travel_minutes, bins=6, color="tab:orange", edgecolor="black")
+ax.set_title("Время на дорогу до университета")
+ax.set_xlabel("Время, мин")
+ax.set_ylabel("Число студентов")
+ax.grid(axis="y", linestyle="--", alpha=0.6)
+
+fig.tight_layout()
+fig.savefig(charts / "03_travel_time.png", dpi=150)
+plt.close(fig)
+
