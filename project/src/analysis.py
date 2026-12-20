@@ -29,3 +29,25 @@ def top_genre(movies: list[dict]) -> tuple[str, float]:
     totals = revenue_by_genre(movies)
     best_genre = max(totals, key=totals.get)
     return best_genre, totals[best_genre]
+
+def avg_revenue_by_year(movies: list[dict]) -> dict[int, float]:
+    """4. Считает средние кассовые сборы по годам."""
+    sums = {}
+    counts = {}
+    for m in movies:
+        year = m["year"]
+        sums[year] = sums.get(year, 0.0) + m["revenue"]
+        counts[year] = counts.get(year, 0) + 1
+    return {year: sums[year] / counts[year] for year in sorted(sums)}
+
+
+def avg_revenue_for_genre(movies: list[dict], target_genre: str) -> float:
+    """5. Вспомогательная функция: средние сборы для конкретного жанра."""
+    values = [m["revenue"] for m in movies if m["genre"] == target_genre]
+    return sum(values) / len(values) if values else 0.0
+
+
+def avg_revenue_per_minute(movies: list[dict]) -> float:
+    """6. Расчётный показатель: средние сборы за 1 минуту хронометража (revenue / runtime)."""
+    per_minute = [m["revenue"] / m["runtime"] for m in movies if m["runtime"] > 0]
+    return sum(per_minute) / len(per_minute) if per_minute else 0.0
