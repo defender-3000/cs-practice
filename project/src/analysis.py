@@ -114,3 +114,28 @@ def build_charts(movies: list[dict], charts_dir: Path) -> None:
     plt.xticks(rotation=45, ha="right")
     fig.savefig(charts_dir / "02_revenue_by_genre.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
+
+    # График 3: Гистограмма — распределение кассовых сборов
+    revenues = [m["revenue"] for m in movies]
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.hist(revenues, bins=25, color="#ff7f0e", edgecolor="black")
+    ax.set_title("Распределение кассовых сборов фильмов")
+    ax.set_xlabel("Кассовые сборы, млн $")
+    ax.set_ylabel("Количество фильмов")
+    fig.savefig(charts_dir / "03_revenue_hist.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+    # График 4: Точки (scatter) — зависимость сборов от длительности фильма
+    runtimes = [m["runtime"] for m in movies]
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.scatter(runtimes, revenues, alpha=0.6, color="#9467bd")
+    ax.set_title("Зависимость кассовых сборов от длительности фильма")
+    ax.set_xlabel("Длительность, мин")
+    ax.set_ylabel("Кассовые сборы, млн $")
+    ax.grid(True, linestyle="--", alpha=0.4)
+    fig.savefig(charts_dir / "04_runtime_vs_revenue.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+    print(f"\nГрафики успешно сохранены в папку: {charts_dir}")
