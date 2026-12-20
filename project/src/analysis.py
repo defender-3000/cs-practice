@@ -60,4 +60,57 @@ def save_answers(filepath: Path, lines: list[str]) -> None:
     print(text)
     filepath.write_text(text + "\n", encoding="utf-8")
 
+#Работа с Numpy
+
+def run_numpy_analysis(movies: list[dict]) -> None:
+    """Выполняет операции над одномерным массивом и 2D-таблицей NumPy."""
+    print("\n=== Блок NumPy ===")
+
+    # Одномерный массив кассовых сборов
+    values = np.array([m["revenue"] for m in movies], dtype=float)
+    print("Форма массива сборов:", values.shape)
+    print(f"Средние сборы: {values.mean():.2f} млн $, максимум: {values.max():.2f} млн $")
+
+    above_average = values[values > values.mean()]
+    print("Фильмов со сборами выше среднего:", len(above_average))
+
+    # Двумерная таблица из двух числовых столбцов: длительность (мин) и сборы (млн $)
+    table = np.array([[m["runtime"], m["revenue"]] for m in movies], dtype=float)
+    print("Форма таблицы (длительность, сборы):", table.shape)
+    print("Первые три строки и два столбца:\n", table[:3, :2])
+
 #Построение графиков при помощи Matplotlib
+
+def build_charts(movies: list[dict], charts_dir: Path) -> None:
+    """Строит и сохраняет 4 обязательных графика в папку charts/."""
+    charts_dir.mkdir(parents=True, exist_ok=True)
+
+    # График 1: Линия — средние сборы по годам
+    yearly_avg = avg_revenue_by_year(movies)
+    years = list(yearly_avg.keys())
+    year_values = list(yearly_avg.values())
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ax.plot(years, year_values, marker="o", linewidth=2, color="#1f77b4")
+    ax.set_title("Средние кассовые сборы фильмов по годам (2006–2016)")
+    ax.set_xlabel("Год выхода")
+    ax.set_ylabel("Средние сборы, млн $")
+    ax.grid(True, linestyle="--", alpha=0.5)
+    fig.savefig(charts_dir / "01_revenue_by_year.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+    # График 2: Столбцы — суммарные сборы по жанрам (ось Y начинается с нуля)
+    genre_totals = revenue_by_genre(movies)
+    sorted_genres = sorted(genre_totals.items(), key=lambda x: x[1], reverse=True)
+    categories = [item[0] for item in sorted_genres]
+    cat_values = [item[1] for item in sorted_genres]
+
+    fig, ax = plt.subplots(figsize=(10, 5))
+    ax.bar(categories, cat_values, color="#2ca02c")
+    ax.set_ylim(bottom=0)
+    ax.set_title("Суммарные кассовые сборы по основным жанрам")
+    ax.set_xlabel("Жанр")
+    ax.set_ylabel("Сборы, млн $")
+    plt.xticks(rotation=45, ha="right")
+    fig.savefig(charts_dir / "02_revenue_by_genre.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
