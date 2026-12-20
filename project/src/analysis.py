@@ -59,3 +59,5 @@ def save_answers(filepath: Path, lines: list[str]) -> None:
     print("=== Результаты анализа ===")
     print(text)
     filepath.write_text(text + "\n", encoding="utf-8")
+
+#Построение графиков при помощи Matplotlib
