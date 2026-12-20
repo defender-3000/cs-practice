@@ -139,3 +139,38 @@ def build_charts(movies: list[dict], charts_dir: Path) -> None:
     plt.close(fig)
 
     print(f"\nГрафики успешно сохранены в папку: {charts_dir}")
+
+def main() -> None:
+    base_dir = Path(__file__).resolve().parent.parent
+    csv_path = base_dir / "data" / "IMDB-Movie-Data.csv"
+    answers_path = base_dir / "results" / "answers.txt"
+    charts_dir = base_dir / "charts"
+
+    movies = load_movies(csv_path)
+
+    # Считаем 6 показателей
+    total_count = count_rows(movies)
+    sum_rev = total_revenue(movies)
+    best_genre, best_genre_rev = top_genre(movies)
+    yearly = avg_revenue_by_year(movies)
+    rev_2016 = yearly.get(2016, 0.0)
+    action_avg = avg_revenue_for_genre(movies, "Action")
+    comedy_avg = avg_revenue_for_genre(movies, "Comedy")
+    per_min = avg_revenue_per_minute(movies)
+
+    answer_lines = [
+        f"Строк в файле (с известными сборами): {total_count}",
+        f"Общие кассовые сборы: {sum_rev:.2f} млн $",
+        f"Самый кассовый жанр: {best_genre} ({best_genre_rev:.2f} млн $)",
+        f"Средние сборы в 2016 году: {rev_2016:.2f} млн $",
+        f"Сравнение жанров (средние сборы): Action — {action_avg:.2f} млн $, Comedy — {comedy_avg:.2f} млн $",
+        f"Средние сборы за 1 минуту фильма: {per_min:.2f} млн $/мин",
+    ]
+
+    save_answers(answers_path, answer_lines)
+    run_numpy_analysis(movies)
+    build_charts(movies, charts_dir)
+
+
+if __name__ == "__main__":
+    main()
