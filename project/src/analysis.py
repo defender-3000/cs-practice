@@ -6,12 +6,12 @@ import matplotlib.pyplot as plt
 from load_data import load_movies
 
 def count_rows(movies: list[dict]) -> int:
-    """1. Возвращает количество прочитанных строк."""
+    """Возвращает количество прочитанных строк."""
     return len(movies)
 
 
 def total_revenue(movies: list[dict]) -> float:
-    """2. Считает общую сумму кассовых сборов (в млн $)."""
+    """Считает общую сумму кассовых сборов (в млн $)."""
     return sum(m["revenue"] for m in movies)
 
 
@@ -25,13 +25,13 @@ def revenue_by_genre(movies: list[dict]) -> dict[str, float]:
 
 
 def top_genre(movies: list[dict]) -> tuple[str, float]:
-    """3. Находит жанр с самыми большими суммарными сборами."""
+    """Находит жанр с самыми большими суммарными сборами."""
     totals = revenue_by_genre(movies)
     best_genre = max(totals, key=totals.get)
     return best_genre, totals[best_genre]
 
 def avg_revenue_by_year(movies: list[dict]) -> dict[int, float]:
-    """4. Считает средние кассовые сборы по годам."""
+    """Считает средние кассовые сборы по годам."""
     sums = {}
     counts = {}
     for m in movies:
@@ -42,18 +42,17 @@ def avg_revenue_by_year(movies: list[dict]) -> dict[int, float]:
 
 
 def avg_revenue_for_genre(movies: list[dict], target_genre: str) -> float:
-    """5. Вспомогательная функция: средние сборы для конкретного жанра."""
+    """Вспомогательная функция: средние сборы для конкретного жанра."""
     values = [m["revenue"] for m in movies if m["genre"] == target_genre]
     return sum(values) / len(values) if values else 0.0
 
 
 def avg_revenue_per_minute(movies: list[dict]) -> float:
-    """6. Расчётный показатель: средние сборы за 1 минуту хронометража (revenue / runtime)."""
+    """Расчётный показатель: средние сборы за 1 минуту хронометража (revenue / runtime)."""
     per_minute = [m["revenue"] / m["runtime"] for m in movies if m["runtime"] > 0]
     return sum(per_minute) / len(per_minute) if per_minute else 0.0
 
 def save_answers(filepath: Path, lines: list[str]) -> None:
-    """Печатает результаты в консоль и сохраняет их в файл answers.txt."""
     filepath.parent.mkdir(parents=True, exist_ok=True)
     text = "\n".join(lines)
     print("=== Результаты анализа ===")
@@ -63,10 +62,8 @@ def save_answers(filepath: Path, lines: list[str]) -> None:
 #Работа с Numpy
 
 def run_numpy_analysis(movies: list[dict]) -> None:
-    """Выполняет операции над одномерным массивом и 2D-таблицей NumPy."""
     print("\n=== Блок NumPy ===")
 
-    # Одномерный массив кассовых сборов
     values = np.array([m["revenue"] for m in movies], dtype=float)
     print("Форма массива сборов:", values.shape)
     print(f"Средние сборы: {values.mean():.2f} млн $, максимум: {values.max():.2f} млн $")
@@ -74,7 +71,6 @@ def run_numpy_analysis(movies: list[dict]) -> None:
     above_average = values[values > values.mean()]
     print("Фильмов со сборами выше среднего:", len(above_average))
 
-    # Двумерная таблица из двух числовых столбцов: длительность (мин) и сборы (млн $)
     table = np.array([[m["runtime"], m["revenue"]] for m in movies], dtype=float)
     print("Форма таблицы (длительность, сборы):", table.shape)
     print("Первые три строки и два столбца:\n", table[:3, :2])
@@ -82,7 +78,6 @@ def run_numpy_analysis(movies: list[dict]) -> None:
 #Построение графиков при помощи Matplotlib
 
 def build_charts(movies: list[dict], charts_dir: Path) -> None:
-    """Строит и сохраняет 4 обязательных графика в папку charts/."""
     charts_dir.mkdir(parents=True, exist_ok=True)
 
     # График 1: Линия — средние сборы по годам
