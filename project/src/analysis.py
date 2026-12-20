@@ -51,3 +51,11 @@ def avg_revenue_per_minute(movies: list[dict]) -> float:
     """6. Расчётный показатель: средние сборы за 1 минуту хронометража (revenue / runtime)."""
     per_minute = [m["revenue"] / m["runtime"] for m in movies if m["runtime"] > 0]
     return sum(per_minute) / len(per_minute) if per_minute else 0.0
+
+def save_answers(filepath: Path, lines: list[str]) -> None:
+    """Печатает результаты в консоль и сохраняет их в файл answers.txt."""
+    filepath.parent.mkdir(parents=True, exist_ok=True)
+    text = "\n".join(lines)
+    print("=== Результаты анализа ===")
+    print(text)
+    filepath.write_text(text + "\n", encoding="utf-8")
